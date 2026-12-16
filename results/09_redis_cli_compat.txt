@@ -1,0 +1,52 @@
+redis-cli 8.2.2
+$ redis-cli -p 6380 PING
+PONG
+  (exit 0)
+$ redis-cli -p 6380 SET name JK
+OK
+  (exit 0)
+$ redis-cli -p 6380 GET name
+JK
+  (exit 0)
+$ redis-cli -p 6380 INCR views
+1
+  (exit 0)
+$ redis-cli -p 6380 INCR views
+2
+  (exit 0)
+$ redis-cli -p 6380 EXISTS name views missing
+2
+  (exit 0)
+$ redis-cli -p 6380 DBSIZE
+2
+  (exit 0)
+$ redis-cli -p 6380 ECHO hello\ world
+hello world
+  (exit 0)
+$ redis-cli -p 6380 SET message $'line one\nline two'
+OK
+  (exit 0)
+$ redis-cli -p 6380 GET message
+line one
+line two
+  (exit 0)
+$ redis-cli -p 6380 DEL name
+1
+  (exit 0)
+$ redis-cli -p 6380 GET name
+
+  (exit 0)
+$ redis-cli -p 6380 TTL views
+ERR unknown command
+
+  (exit 0)
+$ redis-cli -p 6380 -3 PING
+HELLO 3 failed: ERR unknown command
+PONG
+  (exit 0)
+$ redis-cli -p 6380 FLUSHDB
+OK
+  (exit 0)
+$ redis-cli -p 6380 DBSIZE
+0
+  (exit 0)

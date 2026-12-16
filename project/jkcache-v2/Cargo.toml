@@ -1,0 +1,9 @@
+# MINE (not from the script): JKCache V2. The script's own server is ../jkcache, unchanged.
+[package]
+name = "jkcache-v2"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+libc = "0.2"

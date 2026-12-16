@@ -1,0 +1,4 @@
+JKCache (script, release)    1,000,000 keys in 3.19 s, RSS 2.2 -> 173.0 MB, 179.1 bytes/key (payload 21.8 MB)
+JKCache V2 (mine)            1,000,000 keys in 1.76 s, RSS 2.3 -> 211.7 MB, 219.6 bytes/key (payload 21.8 MB)
+Redis 8.2.2                  1,000,000 keys in 2.09 s, RSS 6.8 -> 67.7 MB, 63.9 bytes/key (payload 21.8 MB)
+restart: {'server': 'JKCache (script, release)', 'dbsize_before_restart': ':3', 'dbsize_after_restart': ':0'}

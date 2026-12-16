@@ -1,0 +1,18 @@
+--- trial 1
+Operations: 10000
+Elapsed seconds: 0.4135
+Throughput: 24184.94 ops/sec
+Average latency: 0.0394 ms
+P95 latency: 0.0626 ms
+--- trial 2
+Operations: 10000
+Elapsed seconds: 0.4016
+Throughput: 24900.09 ops/sec
+Average latency: 0.0384 ms
+P95 latency: 0.0608 ms
+--- trial 3
+Operations: 10000
+Elapsed seconds: 0.4856
+Throughput: 20594.71 ops/sec
+Average latency: 0.0465 ms
+P95 latency: 0.0713 ms

@@ -1,0 +1,3 @@
+$ cargo build --release
+   Compiling jkcache v0.1.0 (project/jkcache)
+    Finished `release` profile [optimized] target(s) in 7.46s

@@ -1,0 +1,40 @@
+round 1/5 JKCache script, debug (cargo run): script 25425 ops/s | SET 102634 | GET 100200 | SETP16 81729 | GETP16 822707
+round 1/5 JKCache script, release: script 35254 ops/s | SET 94369 | GET 88313 | SETP16 210993 | GETP16 810701
+round 1/5 JKCache V2, 16 shards: script 36399 ops/s | SET 101180 | GET 102459 | SETP16 1305483 | GETP16 1395674
+round 1/5 JKCache V2, 1 shard: script 34026 ops/s | SET 95602 | GET 91463 | SETP16 444247 | GETP16 707714
+round 1/5 Redis 8.2.2: script 26997 ops/s | SET 100739 | GET 99305 | SETP16 937647 | GETP16 958773
+round 2/5 JKCache script, debug (cargo run): script 27777 ops/s | SET 77081 | GET 85106 | SETP16 86136 | GETP16 689893
+round 2/5 JKCache script, release: script 35543 ops/s | SET 96401 | GET 85690 | SETP16 256838 | GETP16 814332
+round 2/5 JKCache V2, 16 shards: script 35222 ops/s | SET 102180 | GET 102180 | SETP16 1409443 | GETP16 1193317
+round 2/5 JKCache V2, 1 shard: script 33339 ops/s | SET 94044 | GET 88417 | SETP16 479386 | GETP16 1378360
+round 2/5 Redis 8.2.2: script 32028 ops/s | SET 106648 | GET 112570 | SETP16 968992 | GETP16 1093494
+round 3/5 JKCache script, debug (cargo run): script 23220 ops/s | SET 91940 | GET 86630 | SETP16 83872 | GETP16 764526
+round 3/5 JKCache script, release: script 32774 ops/s | SET 100773 | GET 100976 | SETP16 243576 | GETP16 825082
+round 3/5 JKCache V2, 16 shards: script 36435 ops/s | SET 99075 | GET 103591 | SETP16 1423488 | GETP16 1388889
+round 3/5 JKCache V2, 1 shard: script 37406 ops/s | SET 98393 | GET 101146 | SETP16 487211 | GETP16 1262626
+round 3/5 Redis 8.2.2: script 39546 ops/s | SET 90389 | GET 90689 | SETP16 842815 | GETP16 1003009
+round 4/5 JKCache script, debug (cargo run): script 24016 ops/s | SET 93809 | GET 96962 | SETP16 87420 | GETP16 849979
+round 4/5 JKCache script, release: script 33836 ops/s | SET 102740 | GET 101078 | SETP16 344234 | GETP16 799680
+round 4/5 JKCache V2, 16 shards: script 37979 ops/s | SET 104167 | GET 102740 | SETP16 1246106 | GETP16 1383126
+round 4/5 JKCache V2, 1 shard: script 33472 ops/s | SET 95450 | GET 90909 | SETP16 494682 | GETP16 1215067
+round 4/5 Redis 8.2.2: script 26069 ops/s | SET 100469 | GET 110988 | SETP16 1013171 | GETP16 1188354
+round 5/5 JKCache script, debug (cargo run): script 22949 ops/s | SET 99900 | GET 103734 | SETP16 85020 | GETP16 663130
+round 5/5 JKCache script, release: script 29396 ops/s | SET 99536 | GET 102705 | SETP16 246914 | GETP16 836120
+round 5/5 JKCache V2, 16 shards: script 36050 ops/s | SET 95511 | GET 101249 | SETP16 1421464 | GETP16 1420454
+round 5/5 JKCache V2, 1 shard: script 37930 ops/s | SET 102249 | GET 102987 | SETP16 555401 | GETP16 1388889
+round 5/5 Redis 8.2.2: script 30745 ops/s | SET 100671 | GET 105783 | SETP16 912409 | GETP16 1213592
+{"rounds": 5, "minutes": 7.1, "load_after": "load averages: 7.20 7.13 5.48", "redis_benchmark": "redis-benchmark 8.2.2", "python": "3.14.0", "rb_runs": {"SET, 50 clients": ["-t", "set", "-n", "300000", "-c", "50", "-r", "100000"], "GET, 50 clients": ["-t", "get", "-n", "300000", "-c", "50", "-r", "100000"], "SET, 50 clients, pipeline 16": ["-t", "set", "-n", "2000000", "-c", "50", "-r", "100000", "-P", "16"], "GET, 50 clients, pipeline 16": ["-t", "get", "-n", "2000000", "-c", "50", "-r", "100000", "-P", "16"]}}
+
+server                                script bench       SET       GET    SET P16    GET P16
+JKCache script, debug (cargo run)           24,016    93,809    96,962     85,020    764,526
+JKCache script, release                     33,836    99,536   100,976    246,914    814,332
+JKCache V2, 16 shards                       36,399   101,180   102,459  1,409,443  1,388,889
+JKCache V2, 1 shard                         34,026    95,602    91,463    487,211  1,262,626
+Redis 8.2.2                                 30,745   100,671   105,783    937,647  1,093,494
+
+server CPU-seconds per run (median):
+JKCache script, debug (cargo run)         7.40      6.63     37.06     16.42
+JKCache script, release                   4.29      4.09     12.76     15.33
+JKCache V2, 16 shards                     3.95      3.89      4.15      3.75
+JKCache V2, 1 shard                       4.31      4.43     16.79      3.86
+Redis 8.2.2                               2.41      2.28      2.09      1.76

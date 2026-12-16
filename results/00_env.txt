@@ -1,0 +1,12 @@
+date: 2026-12-06
+machine: Apple M1 Pro, 10 cores, 16 GB RAM
+macOS 27.3
+rustc 1.96.0 (ac68faa20 2026-05-25)
+cargo 1.96.0 (30a34c682 2026-05-25)
+tokio 1.54.1
+Python 3.14.0
+Redis server v=8.2.2 sha=00000000:1 malloc=libc bits=64 build=b8c0c59a9db96eb1
+redis-cli 8.2.2
+redis-benchmark 8.2.2
+cargo-audit 0.23.0
+launchctl maxfiles (soft hard): 256 unlimited

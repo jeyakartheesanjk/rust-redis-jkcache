@@ -1,0 +1,202 @@
+{
+ "header_flood": [
+  {
+   "server": "JKCache (script, release)",
+   "sent_mb": 1024,
+   "send_error": null,
+   "seconds": 1.44,
+   "rss_base_mb": 2.3,
+   "rss_peak_mb": 806.1,
+   "rss_after_close_mb": 759.4,
+   "samples": [
+    [
+     0,
+     2.3
+    ],
+    [
+     64,
+     35.4
+    ],
+    [
+     128,
+     99.4
+    ],
+    [
+     192,
+     163.4
+    ],
+    [
+     256,
+     227.4
+    ],
+    [
+     320,
+     291.4
+    ],
+    [
+     384,
+     355.4
+    ],
+    [
+     448,
+     419.4
+    ],
+    [
+     512,
+     483.4
+    ],
+    [
+     576,
+     547.4
+    ],
+    [
+     640,
+     611.4
+    ],
+    [
+     704,
+     645.4
+    ],
+    [
+     768,
+     685.3
+    ],
+    [
+     832,
+     736.4
+    ],
+    [
+     896,
+     790.4
+    ],
+    [
+     960,
+     806.1
+    ],
+    [
+     1024,
+     798.5
+    ]
+   ],
+   "reply": "<TimeoutError>",
+   "still_serves_ping": true
+  },
+  {
+   "server": "Redis 8.2.2",
+   "sent_mb": 0,
+   "send_error": "BrokenPipeError",
+   "seconds": 0.0,
+   "rss_base_mb": 6.8,
+   "rss_peak_mb": 6.8,
+   "rss_after_close_mb": 6.9,
+   "samples": [
+    [
+     0,
+     6.8
+    ]
+   ],
+   "reply": "-ERR Protocol error: too big mbulk count string",
+   "still_serves_ping": true
+  },
+  {
+   "server": "JKCache V2 (mine)",
+   "sent_mb": 0,
+   "send_error": "BrokenPipeError",
+   "seconds": 0.0,
+   "rss_base_mb": 2.3,
+   "rss_peak_mb": 2.3,
+   "rss_after_close_mb": 2.3,
+   "samples": [
+    [
+     0,
+     2.3
+    ]
+   ],
+   "reply": "-ERR invalid request",
+   "still_serves_ping": true
+  }
+ ],
+ "fd_limit": [
+  {
+   "server": "JKCache (script, release)",
+   "nofile": 256,
+   "clients": 300,
+   "set_reply": "+OK",
+   "server_died_at_client": 247,
+   "server_alive": false,
+   "exit_code": 1,
+   "clients_rejected_with_error": 0,
+   "connects_refused": 54,
+   "get_important_after": "<cannot connect: ConnectionRefusedError>",
+   "server_log_head": [
+    "JKCache listening on 127.0.0.1:6380",
+    "Client connected: 127.0.0.1:54798",
+    "Client connected: 127.0.0.1:54799",
+    "Client connected: 127.0.0.1:54800",
+    "Client connected: 127.0.0.1:54801",
+    "Client connected: 127.0.0.1:54802"
+   ],
+   "server_log_tail": [
+    "Client connected: 127.0.0.1:55042",
+    "Client connected: 127.0.0.1:55043",
+    "Client connected: 127.0.0.1:55044",
+    "Error: Os { code: 24, kind: Uncategorized, message: \"Too many open files\" }"
+   ],
+   "server_log_lines": 249
+  },
+  {
+   "server": "Redis 8.2.2",
+   "nofile": 256,
+   "clients": 300,
+   "set_reply": "+OK",
+   "server_died_at_client": null,
+   "server_alive": true,
+   "exit_code": null,
+   "clients_rejected_with_error": 77,
+   "connects_refused": 0,
+   "get_important_after": "$14\r\ndo not lose me\r\n",
+   "server_log_head": [
+    "95820:C 06 Dec 2026 09:46:39.221 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo",
+    "95820:C 06 Dec 2026 09:46:39.221 * Redis version=8.2.2, bits=64, commit=00000000, modified=1, pid=95820, just started",
+    "95820:C 06 Dec 2026 09:46:39.221 * Configuration loaded",
+    "95820:M 06 Dec 2026 09:46:39.222 # You requested maxclients of 10000 requiring at least 10032 max file descriptors.",
+    "95820:M 06 Dec 2026 09:46:39.222 # Server can't set maximum open files to 10032 because of OS error: Operation not permitted.",
+    "95820:M 06 Dec 2026 09:46:39.222 # Current maximum open files is 256. maxclients has been reduced to 224 to compensate for low ulimit. If you need higher maxclients increase 'ulimit -n'."
+   ],
+   "server_log_tail": [
+    "95820:M 06 Dec 2026 09:46:39.223 * Ready to accept connections tcp",
+    "95820:signal-handler (1796530612) Received SIGTERM scheduling shutdown...",
+    "95820:M 06 Dec 2026 09:46:52.165 * User requested shutdown...",
+    "95820:M 06 Dec 2026 09:46:52.165 # Redis is now ready to exit, bye bye..."
+   ],
+   "server_log_lines": 14
+  },
+  {
+   "server": "JKCache V2 (mine)",
+   "nofile": 256,
+   "clients": 300,
+   "set_reply": "+OK",
+   "server_died_at_client": null,
+   "server_alive": true,
+   "exit_code": null,
+   "clients_rejected_with_error": 77,
+   "connects_refused": 0,
+   "get_important_after": "$14\r\ndo not lose me\r\n",
+   "server_log_head": [
+    "JKCache V2 listening on 127.0.0.1:6381 (16 shards, max 224 clients)",
+    "Rejected a client: max 224 clients reached",
+    "Rejected a client: max 224 clients reached",
+    "Rejected a client: max 224 clients reached",
+    "Rejected a client: max 224 clients reached",
+    "Rejected a client: max 224 clients reached"
+   ],
+   "server_log_tail": [
+    "Rejected a client: max 224 clients reached",
+    "Rejected a client: max 224 clients reached",
+    "Rejected a client: max 224 clients reached",
+    "Rejected a client: max 224 clients reached"
+   ],
+   "server_log_lines": 78
+  }
+ ]
+}

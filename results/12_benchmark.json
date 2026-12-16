@@ -1,0 +1,1389 @@
+{
+ "meta": {
+  "rounds": 5,
+  "minutes": 7.1,
+  "load_after": "load averages: 7.20 7.13 5.48",
+  "redis_benchmark": "redis-benchmark 8.2.2",
+  "python": "3.14.0",
+  "rb_runs": {
+   "SET, 50 clients": [
+    "-t",
+    "set",
+    "-n",
+    "300000",
+    "-c",
+    "50",
+    "-r",
+    "100000"
+   ],
+   "GET, 50 clients": [
+    "-t",
+    "get",
+    "-n",
+    "300000",
+    "-c",
+    "50",
+    "-r",
+    "100000"
+   ],
+   "SET, 50 clients, pipeline 16": [
+    "-t",
+    "set",
+    "-n",
+    "2000000",
+    "-c",
+    "50",
+    "-r",
+    "100000",
+    "-P",
+    "16"
+   ],
+   "GET, 50 clients, pipeline 16": [
+    "-t",
+    "get",
+    "-n",
+    "2000000",
+    "-c",
+    "50",
+    "-r",
+    "100000",
+    "-P",
+    "16"
+   ]
+  }
+ },
+ "summary": {
+  "JKCache script, debug (cargo run)": {
+   "script_bench": {
+    "ops": 24016.2,
+    "avg_ms": 0.0396,
+    "p95_ms": 0.0661,
+    "ops_min": 22949.17,
+    "ops_max": 27777.28
+   },
+   "SET, 50 clients": {
+    "rps": 93808.63,
+    "avg_ms": 0.316,
+    "p50_ms": 0.287,
+    "p99_ms": 0.783,
+    "server_cpu_s": 7.4,
+    "ops_per_server_cpu_s": 40541,
+    "rps_min": 77081.2,
+    "rps_max": 102634.27
+   },
+   "GET, 50 clients": {
+    "rps": 96961.86,
+    "avg_ms": 0.297,
+    "p50_ms": 0.279,
+    "p99_ms": 0.607,
+    "server_cpu_s": 6.63,
+    "ops_per_server_cpu_s": 45249,
+    "rps_min": 85106.38,
+    "rps_max": 103734.44
+   },
+   "SET, 50 clients, pipeline 16": {
+    "rps": 85019.55,
+    "avg_ms": 0.625,
+    "p50_ms": 0.591,
+    "p99_ms": 1.335,
+    "server_cpu_s": 37.06,
+    "ops_per_server_cpu_s": 53967,
+    "rps_min": 81729.39,
+    "rps_max": 87420.23
+   },
+   "GET, 50 clients, pipeline 16": {
+    "rps": 764526.0,
+    "avg_ms": 0.727,
+    "p50_ms": 0.695,
+    "p99_ms": 1.719,
+    "server_cpu_s": 16.42,
+    "ops_per_server_cpu_s": 121803,
+    "rps_min": 663129.94,
+    "rps_max": 849978.75
+   }
+  },
+  "JKCache script, release": {
+   "script_bench": {
+    "ops": 33835.66,
+    "avg_ms": 0.0278,
+    "p95_ms": 0.0518,
+    "ops_min": 29395.73,
+    "ops_max": 35543.18
+   },
+   "SET, 50 clients": {
+    "rps": 99535.5,
+    "avg_ms": 0.275,
+    "p50_ms": 0.271,
+    "p99_ms": 0.447,
+    "server_cpu_s": 4.29,
+    "ops_per_server_cpu_s": 69930,
+    "rps_min": 94369.3,
+    "rps_max": 102739.73
+   },
+   "GET, 50 clients": {
+    "rps": 100976.1,
+    "avg_ms": 0.27,
+    "p50_ms": 0.271,
+    "p99_ms": 0.655,
+    "server_cpu_s": 4.09,
+    "ops_per_server_cpu_s": 73350,
+    "rps_min": 85689.8,
+    "rps_max": 102704.55
+   },
+   "SET, 50 clients, pipeline 16": {
+    "rps": 246913.56,
+    "avg_ms": 0.353,
+    "p50_ms": 0.343,
+    "p99_ms": 0.671,
+    "server_cpu_s": 12.76,
+    "ops_per_server_cpu_s": 156740,
+    "rps_min": 210992.72,
+    "rps_max": 344234.09
+   },
+   "GET, 50 clients, pipeline 16": {
+    "rps": 814332.19,
+    "avg_ms": 0.625,
+    "p50_ms": 0.583,
+    "p99_ms": 1.423,
+    "server_cpu_s": 15.33,
+    "ops_per_server_cpu_s": 130463,
+    "rps_min": 799680.12,
+    "rps_max": 836120.44
+   }
+  },
+  "JKCache V2, 16 shards": {
+   "script_bench": {
+    "ops": 36399.05,
+    "avg_ms": 0.0257,
+    "p95_ms": 0.0439,
+    "ops_min": 35222.47,
+    "ops_max": 37979.26
+   },
+   "SET, 50 clients": {
+    "rps": 101180.44,
+    "avg_ms": 0.268,
+    "p50_ms": 0.271,
+    "p99_ms": 0.383,
+    "server_cpu_s": 3.95,
+    "ops_per_server_cpu_s": 75949,
+    "rps_min": 95510.98,
+    "rps_max": 104166.66
+   },
+   "GET, 50 clients": {
+    "rps": 102459.02,
+    "avg_ms": 0.266,
+    "p50_ms": 0.271,
+    "p99_ms": 0.367,
+    "server_cpu_s": 3.89,
+    "ops_per_server_cpu_s": 77121,
+    "rps_min": 101248.73,
+    "rps_max": 103591.16
+   },
+   "SET, 50 clients, pipeline 16": {
+    "rps": 1409443.25,
+    "avg_ms": 0.321,
+    "p50_ms": 0.311,
+    "p99_ms": 0.519,
+    "server_cpu_s": 4.15,
+    "ops_per_server_cpu_s": 481928,
+    "rps_min": 1246105.88,
+    "rps_max": 1423487.62
+   },
+   "GET, 50 clients, pipeline 16": {
+    "rps": 1388888.88,
+    "avg_ms": 0.322,
+    "p50_ms": 0.319,
+    "p99_ms": 0.543,
+    "server_cpu_s": 3.75,
+    "ops_per_server_cpu_s": 533333,
+    "rps_min": 1193317.38,
+    "rps_max": 1420454.5
+   }
+  },
+  "JKCache V2, 1 shard": {
+   "script_bench": {
+    "ops": 34025.5,
+    "avg_ms": 0.0276,
+    "p95_ms": 0.0451,
+    "ops_min": 33339.07,
+    "ops_max": 37929.81
+   },
+   "SET, 50 clients": {
+    "rps": 95602.3,
+    "avg_ms": 0.286,
+    "p50_ms": 0.279,
+    "p99_ms": 0.607,
+    "server_cpu_s": 4.31,
+    "ops_per_server_cpu_s": 69606,
+    "rps_min": 94043.88,
+    "rps_max": 102249.48
+   },
+   "GET, 50 clients": {
+    "rps": 91463.41,
+    "avg_ms": 0.298,
+    "p50_ms": 0.279,
+    "p99_ms": 0.671,
+    "server_cpu_s": 4.43,
+    "ops_per_server_cpu_s": 67720,
+    "rps_min": 88417.34,
+    "rps_max": 102986.61
+   },
+   "SET, 50 clients, pipeline 16": {
+    "rps": 487210.72,
+    "avg_ms": 1.603,
+    "p50_ms": 1.543,
+    "p99_ms": 3.383,
+    "server_cpu_s": 16.79,
+    "ops_per_server_cpu_s": 119119,
+    "rps_min": 444247.03,
+    "rps_max": 555401.25
+   },
+   "GET, 50 clients, pipeline 16": {
+    "rps": 1262626.25,
+    "avg_ms": 0.351,
+    "p50_ms": 0.327,
+    "p99_ms": 0.839,
+    "server_cpu_s": 3.86,
+    "ops_per_server_cpu_s": 518135,
+    "rps_min": 707714.06,
+    "rps_max": 1388888.88
+   }
+  },
+  "Redis 8.2.2": {
+   "script_bench": {
+    "ops": 30745.35,
+    "avg_ms": 0.0305,
+    "p95_ms": 0.0592,
+    "ops_min": 26068.87,
+    "ops_max": 39546.08
+   },
+   "SET, 50 clients": {
+    "rps": 100671.14,
+    "avg_ms": 0.295,
+    "p50_ms": 0.287,
+    "p99_ms": 0.703,
+    "server_cpu_s": 2.41,
+    "ops_per_server_cpu_s": 124481,
+    "rps_min": 90388.67,
+    "rps_max": 106647.71
+   },
+   "GET, 50 clients": {
+    "rps": 105782.8,
+    "avg_ms": 0.269,
+    "p50_ms": 0.279,
+    "p99_ms": 0.519,
+    "server_cpu_s": 2.28,
+    "ops_per_server_cpu_s": 131579,
+    "rps_min": 90689.23,
+    "rps_max": 112570.36
+   },
+   "SET, 50 clients, pipeline 16": {
+    "rps": 937646.56,
+    "avg_ms": 0.76,
+    "p50_ms": 0.743,
+    "p99_ms": 1.207,
+    "server_cpu_s": 2.09,
+    "ops_per_server_cpu_s": 956938,
+    "rps_min": 842815.06,
+    "rps_max": 1013171.25
+   },
+   "GET, 50 clients, pipeline 16": {
+    "rps": 1093493.75,
+    "avg_ms": 0.629,
+    "p50_ms": 0.599,
+    "p99_ms": 1.399,
+    "server_cpu_s": 1.76,
+    "ops_per_server_cpu_s": 1136364,
+    "rps_min": 958772.81,
+    "rps_max": 1213592.25
+   }
+  }
+ },
+ "runs": {
+  "JKCache script, debug (cargo run)": {
+   "script_bench": [
+    {
+     "ops": 25424.87,
+     "avg_ms": 0.0375,
+     "p95_ms": 0.0572
+    },
+    {
+     "ops": 27777.28,
+     "avg_ms": 0.0342,
+     "p95_ms": 0.0634
+    },
+    {
+     "ops": 23220.35,
+     "avg_ms": 0.0411,
+     "p95_ms": 0.0661
+    },
+    {
+     "ops": 24016.2,
+     "avg_ms": 0.0396,
+     "p95_ms": 0.0786
+    },
+    {
+     "ops": 22949.17,
+     "avg_ms": 0.0415,
+     "p95_ms": 0.0717
+    }
+   ],
+   "SET, 50 clients": [
+    {
+     "rps": 102634.27,
+     "avg_ms": 0.284,
+     "p50_ms": 0.279,
+     "p99_ms": 0.399,
+     "wall_s": 2.936,
+     "server_cpu_s": 6.73,
+     "ops_per_server_cpu_s": 44577
+    },
+    {
+     "rps": 77081.2,
+     "avg_ms": 0.415,
+     "p50_ms": 0.343,
+     "p99_ms": 1.199,
+     "wall_s": 3.902,
+     "server_cpu_s": 8.99,
+     "ops_per_server_cpu_s": 33370
+    },
+    {
+     "rps": 91939.93,
+     "avg_ms": 0.334,
+     "p50_ms": 0.295,
+     "p99_ms": 0.871,
+     "wall_s": 3.273,
+     "server_cpu_s": 8.1,
+     "ops_per_server_cpu_s": 37037
+    },
+    {
+     "rps": 93808.63,
+     "avg_ms": 0.316,
+     "p50_ms": 0.287,
+     "p99_ms": 0.783,
+     "wall_s": 3.208,
+     "server_cpu_s": 7.4,
+     "ops_per_server_cpu_s": 40541
+    },
+    {
+     "rps": 99900.1,
+     "avg_ms": 0.292,
+     "p50_ms": 0.287,
+     "p99_ms": 0.455,
+     "wall_s": 3.012,
+     "server_cpu_s": 7.01,
+     "ops_per_server_cpu_s": 42796
+    }
+   ],
+   "GET, 50 clients": [
+    {
+     "rps": 100200.4,
+     "avg_ms": 0.287,
+     "p50_ms": 0.279,
+     "p99_ms": 0.583,
+     "wall_s": 3.001,
+     "server_cpu_s": 6.46,
+     "ops_per_server_cpu_s": 46440
+    },
+    {
+     "rps": 85106.38,
+     "avg_ms": 0.341,
+     "p50_ms": 0.303,
+     "p99_ms": 0.887,
+     "wall_s": 3.534,
+     "server_cpu_s": 7.78,
+     "ops_per_server_cpu_s": 38560
+    },
+    {
+     "rps": 86630.09,
+     "avg_ms": 0.334,
+     "p50_ms": 0.295,
+     "p99_ms": 0.775,
+     "wall_s": 3.471,
+     "server_cpu_s": 7.82,
+     "ops_per_server_cpu_s": 38363
+    },
+    {
+     "rps": 96961.86,
+     "avg_ms": 0.297,
+     "p50_ms": 0.279,
+     "p99_ms": 0.607,
+     "wall_s": 3.104,
+     "server_cpu_s": 6.63,
+     "ops_per_server_cpu_s": 45249
+    },
+    {
+     "rps": 103734.44,
+     "avg_ms": 0.273,
+     "p50_ms": 0.271,
+     "p99_ms": 0.383,
+     "wall_s": 2.901,
+     "server_cpu_s": 6.18,
+     "ops_per_server_cpu_s": 48544
+    }
+   ],
+   "SET, 50 clients, pipeline 16": [
+    {
+     "rps": 81729.39,
+     "avg_ms": 0.705,
+     "p50_ms": 0.591,
+     "p99_ms": 1.631,
+     "wall_s": 24.48,
+     "server_cpu_s": 37.5,
+     "ops_per_server_cpu_s": 53333
+    },
+    {
+     "rps": 86136.35,
+     "avg_ms": 0.624,
+     "p50_ms": 0.591,
+     "p99_ms": 1.159,
+     "wall_s": 23.232,
+     "server_cpu_s": 36.68,
+     "ops_per_server_cpu_s": 54526
+    },
+    {
+     "rps": 83871.51,
+     "avg_ms": 0.641,
+     "p50_ms": 0.591,
+     "p99_ms": 1.391,
+     "wall_s": 23.86,
+     "server_cpu_s": 37.34,
+     "ops_per_server_cpu_s": 53562
+    },
+    {
+     "rps": 87420.23,
+     "avg_ms": 0.617,
+     "p50_ms": 0.575,
+     "p99_ms": 1.175,
+     "wall_s": 22.888,
+     "server_cpu_s": 35.94,
+     "ops_per_server_cpu_s": 55648
+    },
+    {
+     "rps": 85019.55,
+     "avg_ms": 0.625,
+     "p50_ms": 0.583,
+     "p99_ms": 1.335,
+     "wall_s": 23.534,
+     "server_cpu_s": 37.06,
+     "ops_per_server_cpu_s": 53967
+    }
+   ],
+   "GET, 50 clients, pipeline 16": [
+    {
+     "rps": 822706.69,
+     "avg_ms": 0.661,
+     "p50_ms": 0.639,
+     "p99_ms": 1.463,
+     "wall_s": 2.441,
+     "server_cpu_s": 16.42,
+     "ops_per_server_cpu_s": 121803
+    },
+    {
+     "rps": 689893.06,
+     "avg_ms": 0.804,
+     "p50_ms": 0.743,
+     "p99_ms": 2.143,
+     "wall_s": 2.911,
+     "server_cpu_s": 16.79,
+     "ops_per_server_cpu_s": 119119
+    },
+    {
+     "rps": 764526.0,
+     "avg_ms": 0.727,
+     "p50_ms": 0.695,
+     "p99_ms": 1.719,
+     "wall_s": 2.625,
+     "server_cpu_s": 16.23,
+     "ops_per_server_cpu_s": 123229
+    },
+    {
+     "rps": 849978.75,
+     "avg_ms": 0.635,
+     "p50_ms": 0.607,
+     "p99_ms": 1.495,
+     "wall_s": 2.362,
+     "server_cpu_s": 16.1,
+     "ops_per_server_cpu_s": 124224
+    },
+    {
+     "rps": 663129.94,
+     "avg_ms": 0.825,
+     "p50_ms": 0.783,
+     "p99_ms": 2.023,
+     "wall_s": 3.025,
+     "server_cpu_s": 17.44,
+     "ops_per_server_cpu_s": 114679
+    }
+   ]
+  },
+  "JKCache script, release": {
+   "script_bench": [
+    {
+     "ops": 35253.51,
+     "avg_ms": 0.0267,
+     "p95_ms": 0.0373
+    },
+    {
+     "ops": 35543.18,
+     "avg_ms": 0.0263,
+     "p95_ms": 0.0518
+    },
+    {
+     "ops": 32773.83,
+     "avg_ms": 0.0287,
+     "p95_ms": 0.0518
+    },
+    {
+     "ops": 33835.66,
+     "avg_ms": 0.0278,
+     "p95_ms": 0.0436
+    },
+    {
+     "ops": 29395.73,
+     "avg_ms": 0.032,
+     "p95_ms": 0.0594
+    }
+   ],
+   "SET, 50 clients": [
+    {
+     "rps": 94369.3,
+     "avg_ms": 0.295,
+     "p50_ms": 0.279,
+     "p99_ms": 0.719,
+     "wall_s": 3.194,
+     "server_cpu_s": 4.45,
+     "ops_per_server_cpu_s": 67416
+    },
+    {
+     "rps": 96401.03,
+     "avg_ms": 0.282,
+     "p50_ms": 0.279,
+     "p99_ms": 0.471,
+     "wall_s": 3.123,
+     "server_cpu_s": 4.49,
+     "ops_per_server_cpu_s": 66815
+    },
+    {
+     "rps": 100772.59,
+     "avg_ms": 0.272,
+     "p50_ms": 0.271,
+     "p99_ms": 0.391,
+     "wall_s": 2.985,
+     "server_cpu_s": 4.29,
+     "ops_per_server_cpu_s": 69930
+    },
+    {
+     "rps": 102739.73,
+     "avg_ms": 0.266,
+     "p50_ms": 0.271,
+     "p99_ms": 0.359,
+     "wall_s": 2.929,
+     "server_cpu_s": 3.85,
+     "ops_per_server_cpu_s": 77922
+    },
+    {
+     "rps": 99535.5,
+     "avg_ms": 0.275,
+     "p50_ms": 0.271,
+     "p99_ms": 0.447,
+     "wall_s": 3.023,
+     "server_cpu_s": 4.09,
+     "ops_per_server_cpu_s": 73350
+    }
+   ],
+   "GET, 50 clients": [
+    {
+     "rps": 88313.22,
+     "avg_ms": 0.308,
+     "p50_ms": 0.287,
+     "p99_ms": 0.839,
+     "wall_s": 3.411,
+     "server_cpu_s": 4.38,
+     "ops_per_server_cpu_s": 68493
+    },
+    {
+     "rps": 85689.8,
+     "avg_ms": 0.32,
+     "p50_ms": 0.295,
+     "p99_ms": 0.751,
+     "wall_s": 3.511,
+     "server_cpu_s": 5.2,
+     "ops_per_server_cpu_s": 57692
+    },
+    {
+     "rps": 100976.1,
+     "avg_ms": 0.269,
+     "p50_ms": 0.271,
+     "p99_ms": 0.407,
+     "wall_s": 2.98,
+     "server_cpu_s": 4.09,
+     "ops_per_server_cpu_s": 73350
+    },
+    {
+     "rps": 101078.17,
+     "avg_ms": 0.27,
+     "p50_ms": 0.263,
+     "p99_ms": 0.655,
+     "wall_s": 2.98,
+     "server_cpu_s": 3.58,
+     "ops_per_server_cpu_s": 83799
+    },
+    {
+     "rps": 102704.55,
+     "avg_ms": 0.265,
+     "p50_ms": 0.271,
+     "p99_ms": 0.351,
+     "wall_s": 2.93,
+     "server_cpu_s": 3.83,
+     "ops_per_server_cpu_s": 78329
+    }
+   ],
+   "SET, 50 clients, pipeline 16": [
+    {
+     "rps": 210992.72,
+     "avg_ms": 0.37,
+     "p50_ms": 0.351,
+     "p99_ms": 0.815,
+     "wall_s": 9.488,
+     "server_cpu_s": 15.25,
+     "ops_per_server_cpu_s": 131148
+    },
+    {
+     "rps": 256838.31,
+     "avg_ms": 0.353,
+     "p50_ms": 0.335,
+     "p99_ms": 0.671,
+     "wall_s": 7.805,
+     "server_cpu_s": 12.46,
+     "ops_per_server_cpu_s": 160514
+    },
+    {
+     "rps": 243575.67,
+     "avg_ms": 0.338,
+     "p50_ms": 0.335,
+     "p99_ms": 0.495,
+     "wall_s": 8.219,
+     "server_cpu_s": 13.65,
+     "ops_per_server_cpu_s": 146520
+    },
+    {
+     "rps": 344234.09,
+     "avg_ms": 0.344,
+     "p50_ms": 0.351,
+     "p99_ms": 0.471,
+     "wall_s": 5.819,
+     "server_cpu_s": 9.21,
+     "ops_per_server_cpu_s": 217155
+    },
+    {
+     "rps": 246913.56,
+     "avg_ms": 0.356,
+     "p50_ms": 0.343,
+     "p99_ms": 0.695,
+     "wall_s": 8.109,
+     "server_cpu_s": 12.76,
+     "ops_per_server_cpu_s": 156740
+    }
+   ],
+   "GET, 50 clients, pipeline 16": [
+    {
+     "rps": 810701.25,
+     "avg_ms": 0.625,
+     "p50_ms": 0.583,
+     "p99_ms": 1.423,
+     "wall_s": 2.476,
+     "server_cpu_s": 15.18,
+     "ops_per_server_cpu_s": 131752
+    },
+    {
+     "rps": 814332.19,
+     "avg_ms": 0.68,
+     "p50_ms": 0.655,
+     "p99_ms": 1.439,
+     "wall_s": 2.467,
+     "server_cpu_s": 16.27,
+     "ops_per_server_cpu_s": 122926
+    },
+    {
+     "rps": 825082.5,
+     "avg_ms": 0.625,
+     "p50_ms": 0.583,
+     "p99_ms": 1.423,
+     "wall_s": 2.435,
+     "server_cpu_s": 15.26,
+     "ops_per_server_cpu_s": 131062
+    },
+    {
+     "rps": 799680.12,
+     "avg_ms": 0.664,
+     "p50_ms": 0.631,
+     "p99_ms": 1.447,
+     "wall_s": 2.511,
+     "server_cpu_s": 16.52,
+     "ops_per_server_cpu_s": 121065
+    },
+    {
+     "rps": 836120.44,
+     "avg_ms": 0.601,
+     "p50_ms": 0.559,
+     "p99_ms": 1.335,
+     "wall_s": 2.4,
+     "server_cpu_s": 15.33,
+     "ops_per_server_cpu_s": 130463
+    }
+   ]
+  },
+  "JKCache V2, 16 shards": {
+   "script_bench": [
+    {
+     "ops": 36399.05,
+     "avg_ms": 0.0257,
+     "p95_ms": 0.0478
+    },
+    {
+     "ops": 35222.47,
+     "avg_ms": 0.0266,
+     "p95_ms": 0.0439
+    },
+    {
+     "ops": 36435.03,
+     "avg_ms": 0.0257,
+     "p95_ms": 0.0487
+    },
+    {
+     "ops": 37979.26,
+     "avg_ms": 0.0247,
+     "p95_ms": 0.0422
+    },
+    {
+     "ops": 36050.48,
+     "avg_ms": 0.026,
+     "p95_ms": 0.0438
+    }
+   ],
+   "SET, 50 clients": [
+    {
+     "rps": 101180.44,
+     "avg_ms": 0.268,
+     "p50_ms": 0.271,
+     "p99_ms": 0.367,
+     "wall_s": 2.975,
+     "server_cpu_s": 3.86,
+     "ops_per_server_cpu_s": 77720
+    },
+    {
+     "rps": 102179.84,
+     "avg_ms": 0.268,
+     "p50_ms": 0.271,
+     "p99_ms": 0.383,
+     "wall_s": 2.946,
+     "server_cpu_s": 4.23,
+     "ops_per_server_cpu_s": 70922
+    },
+    {
+     "rps": 99075.3,
+     "avg_ms": 0.272,
+     "p50_ms": 0.279,
+     "p99_ms": 0.399,
+     "wall_s": 3.037,
+     "server_cpu_s": 3.95,
+     "ops_per_server_cpu_s": 75949
+    },
+    {
+     "rps": 104166.66,
+     "avg_ms": 0.261,
+     "p50_ms": 0.263,
+     "p99_ms": 0.343,
+     "wall_s": 2.888,
+     "server_cpu_s": 3.72,
+     "ops_per_server_cpu_s": 80645
+    },
+    {
+     "rps": 95510.98,
+     "avg_ms": 0.29,
+     "p50_ms": 0.271,
+     "p99_ms": 0.591,
+     "wall_s": 3.15,
+     "server_cpu_s": 4.07,
+     "ops_per_server_cpu_s": 73710
+    }
+   ],
+   "GET, 50 clients": [
+    {
+     "rps": 102459.02,
+     "avg_ms": 0.266,
+     "p50_ms": 0.271,
+     "p99_ms": 0.367,
+     "wall_s": 2.937,
+     "server_cpu_s": 3.89,
+     "ops_per_server_cpu_s": 77121
+    },
+    {
+     "rps": 102179.84,
+     "avg_ms": 0.266,
+     "p50_ms": 0.271,
+     "p99_ms": 0.367,
+     "wall_s": 2.947,
+     "server_cpu_s": 4.17,
+     "ops_per_server_cpu_s": 71942
+    },
+    {
+     "rps": 103591.16,
+     "avg_ms": 0.261,
+     "p50_ms": 0.263,
+     "p99_ms": 0.335,
+     "wall_s": 2.905,
+     "server_cpu_s": 3.54,
+     "ops_per_server_cpu_s": 84746
+    },
+    {
+     "rps": 102739.73,
+     "avg_ms": 0.265,
+     "p50_ms": 0.271,
+     "p99_ms": 0.351,
+     "wall_s": 2.929,
+     "server_cpu_s": 3.76,
+     "ops_per_server_cpu_s": 79787
+    },
+    {
+     "rps": 101248.73,
+     "avg_ms": 0.27,
+     "p50_ms": 0.271,
+     "p99_ms": 0.399,
+     "wall_s": 2.972,
+     "server_cpu_s": 3.99,
+     "ops_per_server_cpu_s": 75188
+    }
+   ],
+   "SET, 50 clients, pipeline 16": [
+    {
+     "rps": 1305483.12,
+     "avg_ms": 0.356,
+     "p50_ms": 0.327,
+     "p99_ms": 0.983,
+     "wall_s": 1.542,
+     "server_cpu_s": 4.56,
+     "ops_per_server_cpu_s": 438596
+    },
+    {
+     "rps": 1409443.25,
+     "avg_ms": 0.321,
+     "p50_ms": 0.311,
+     "p99_ms": 0.519,
+     "wall_s": 1.427,
+     "server_cpu_s": 4.1,
+     "ops_per_server_cpu_s": 487805
+    },
+    {
+     "rps": 1423487.62,
+     "avg_ms": 0.316,
+     "p50_ms": 0.311,
+     "p99_ms": 0.487,
+     "wall_s": 1.415,
+     "server_cpu_s": 3.87,
+     "ops_per_server_cpu_s": 516796
+    },
+    {
+     "rps": 1246105.88,
+     "avg_ms": 0.38,
+     "p50_ms": 0.319,
+     "p99_ms": 1.415,
+     "wall_s": 1.614,
+     "server_cpu_s": 4.15,
+     "ops_per_server_cpu_s": 481928
+    },
+    {
+     "rps": 1421464.12,
+     "avg_ms": 0.317,
+     "p50_ms": 0.311,
+     "p99_ms": 0.519,
+     "wall_s": 1.417,
+     "server_cpu_s": 4.15,
+     "ops_per_server_cpu_s": 481928
+    }
+   ],
+   "GET, 50 clients, pipeline 16": [
+    {
+     "rps": 1395673.5,
+     "avg_ms": 0.322,
+     "p50_ms": 0.319,
+     "p99_ms": 0.503,
+     "wall_s": 1.442,
+     "server_cpu_s": 3.95,
+     "ops_per_server_cpu_s": 506329
+    },
+    {
+     "rps": 1193317.38,
+     "avg_ms": 0.392,
+     "p50_ms": 0.319,
+     "p99_ms": 1.519,
+     "wall_s": 1.688,
+     "server_cpu_s": 3.75,
+     "ops_per_server_cpu_s": 533333
+    },
+    {
+     "rps": 1388888.88,
+     "avg_ms": 0.32,
+     "p50_ms": 0.311,
+     "p99_ms": 0.543,
+     "wall_s": 1.449,
+     "server_cpu_s": 3.44,
+     "ops_per_server_cpu_s": 581395
+    },
+    {
+     "rps": 1383125.88,
+     "avg_ms": 0.326,
+     "p50_ms": 0.319,
+     "p99_ms": 0.583,
+     "wall_s": 1.458,
+     "server_cpu_s": 3.9,
+     "ops_per_server_cpu_s": 512821
+    },
+    {
+     "rps": 1420454.5,
+     "avg_ms": 0.312,
+     "p50_ms": 0.311,
+     "p99_ms": 0.431,
+     "wall_s": 1.416,
+     "server_cpu_s": 3.24,
+     "ops_per_server_cpu_s": 617284
+    }
+   ]
+  },
+  "JKCache V2, 1 shard": {
+   "script_bench": [
+    {
+     "ops": 34025.5,
+     "avg_ms": 0.0276,
+     "p95_ms": 0.0451
+    },
+    {
+     "ops": 33339.07,
+     "avg_ms": 0.0282,
+     "p95_ms": 0.0473
+    },
+    {
+     "ops": 37406.2,
+     "avg_ms": 0.0249,
+     "p95_ms": 0.048
+    },
+    {
+     "ops": 33471.55,
+     "avg_ms": 0.0281,
+     "p95_ms": 0.045
+    },
+    {
+     "ops": 37929.81,
+     "avg_ms": 0.0248,
+     "p95_ms": 0.0317
+    }
+   ],
+   "SET, 50 clients": [
+    {
+     "rps": 95602.3,
+     "avg_ms": 0.287,
+     "p50_ms": 0.279,
+     "p99_ms": 0.623,
+     "wall_s": 3.148,
+     "server_cpu_s": 4.43,
+     "ops_per_server_cpu_s": 67720
+    },
+    {
+     "rps": 94043.88,
+     "avg_ms": 0.292,
+     "p50_ms": 0.279,
+     "p99_ms": 0.695,
+     "wall_s": 3.202,
+     "server_cpu_s": 4.67,
+     "ops_per_server_cpu_s": 64240
+    },
+    {
+     "rps": 98392.91,
+     "avg_ms": 0.274,
+     "p50_ms": 0.279,
+     "p99_ms": 0.399,
+     "wall_s": 3.058,
+     "server_cpu_s": 3.99,
+     "ops_per_server_cpu_s": 75188
+    },
+    {
+     "rps": 95450.21,
+     "avg_ms": 0.286,
+     "p50_ms": 0.279,
+     "p99_ms": 0.607,
+     "wall_s": 3.15,
+     "server_cpu_s": 4.31,
+     "ops_per_server_cpu_s": 69606
+    },
+    {
+     "rps": 102249.48,
+     "avg_ms": 0.267,
+     "p50_ms": 0.271,
+     "p99_ms": 0.399,
+     "wall_s": 2.941,
+     "server_cpu_s": 3.94,
+     "ops_per_server_cpu_s": 76142
+    }
+   ],
+   "GET, 50 clients": [
+    {
+     "rps": 91463.41,
+     "avg_ms": 0.3,
+     "p50_ms": 0.279,
+     "p99_ms": 0.671,
+     "wall_s": 3.289,
+     "server_cpu_s": 4.43,
+     "ops_per_server_cpu_s": 67720
+    },
+    {
+     "rps": 88417.34,
+     "avg_ms": 0.311,
+     "p50_ms": 0.279,
+     "p99_ms": 0.679,
+     "wall_s": 3.403,
+     "server_cpu_s": 4.82,
+     "ops_per_server_cpu_s": 62241
+    },
+    {
+     "rps": 101146.32,
+     "avg_ms": 0.267,
+     "p50_ms": 0.271,
+     "p99_ms": 0.383,
+     "wall_s": 2.977,
+     "server_cpu_s": 3.84,
+     "ops_per_server_cpu_s": 78125
+    },
+    {
+     "rps": 90909.09,
+     "avg_ms": 0.298,
+     "p50_ms": 0.287,
+     "p99_ms": 0.671,
+     "wall_s": 3.309,
+     "server_cpu_s": 4.53,
+     "ops_per_server_cpu_s": 66225
+    },
+    {
+     "rps": 102986.61,
+     "avg_ms": 0.265,
+     "p50_ms": 0.263,
+     "p99_ms": 0.367,
+     "wall_s": 2.922,
+     "server_cpu_s": 3.82,
+     "ops_per_server_cpu_s": 78534
+    }
+   ],
+   "SET, 50 clients, pipeline 16": [
+    {
+     "rps": 444247.03,
+     "avg_ms": 1.752,
+     "p50_ms": 1.695,
+     "p99_ms": 3.807,
+     "wall_s": 4.512,
+     "server_cpu_s": 17.19,
+     "ops_per_server_cpu_s": 116347
+    },
+    {
+     "rps": 479386.41,
+     "avg_ms": 1.62,
+     "p50_ms": 1.575,
+     "p99_ms": 3.455,
+     "wall_s": 4.184,
+     "server_cpu_s": 16.45,
+     "ops_per_server_cpu_s": 121581
+    },
+    {
+     "rps": 487210.72,
+     "avg_ms": 1.603,
+     "p50_ms": 1.527,
+     "p99_ms": 3.383,
+     "wall_s": 4.114,
+     "server_cpu_s": 16.79,
+     "ops_per_server_cpu_s": 119119
+    },
+    {
+     "rps": 494682.12,
+     "avg_ms": 1.576,
+     "p50_ms": 1.543,
+     "p99_ms": 3.175,
+     "wall_s": 4.053,
+     "server_cpu_s": 16.79,
+     "ops_per_server_cpu_s": 119119
+    },
+    {
+     "rps": 555401.25,
+     "avg_ms": 1.42,
+     "p50_ms": 1.407,
+     "p99_ms": 2.703,
+     "wall_s": 3.61,
+     "server_cpu_s": 16.94,
+     "ops_per_server_cpu_s": 118064
+    }
+   ],
+   "GET, 50 clients, pipeline 16": [
+    {
+     "rps": 707714.06,
+     "avg_ms": 0.677,
+     "p50_ms": 0.503,
+     "p99_ms": 2.471,
+     "wall_s": 2.839,
+     "server_cpu_s": 5.0,
+     "ops_per_server_cpu_s": 400000
+    },
+    {
+     "rps": 1378359.75,
+     "avg_ms": 0.322,
+     "p50_ms": 0.319,
+     "p99_ms": 0.535,
+     "wall_s": 1.46,
+     "server_cpu_s": 3.86,
+     "ops_per_server_cpu_s": 518135
+    },
+    {
+     "rps": 1262626.25,
+     "avg_ms": 0.351,
+     "p50_ms": 0.327,
+     "p99_ms": 0.839,
+     "wall_s": 1.594,
+     "server_cpu_s": 3.86,
+     "ops_per_server_cpu_s": 518135
+    },
+    {
+     "rps": 1215066.75,
+     "avg_ms": 0.38,
+     "p50_ms": 0.327,
+     "p99_ms": 1.023,
+     "wall_s": 1.656,
+     "server_cpu_s": 4.11,
+     "ops_per_server_cpu_s": 486618
+    },
+    {
+     "rps": 1388888.88,
+     "avg_ms": 0.32,
+     "p50_ms": 0.319,
+     "p99_ms": 0.495,
+     "wall_s": 1.449,
+     "server_cpu_s": 3.71,
+     "ops_per_server_cpu_s": 539084
+    }
+   ]
+  },
+  "Redis 8.2.2": {
+   "script_bench": [
+    {
+     "ops": 26997.19,
+     "avg_ms": 0.0347,
+     "p95_ms": 0.0642
+    },
+    {
+     "ops": 32028.44,
+     "avg_ms": 0.0294,
+     "p95_ms": 0.0516
+    },
+    {
+     "ops": 39546.08,
+     "avg_ms": 0.0237,
+     "p95_ms": 0.041
+    },
+    {
+     "ops": 26068.87,
+     "avg_ms": 0.0362,
+     "p95_ms": 0.0753
+    },
+    {
+     "ops": 30745.35,
+     "avg_ms": 0.0305,
+     "p95_ms": 0.0592
+    }
+   ],
+   "SET, 50 clients": [
+    {
+     "rps": 100738.75,
+     "avg_ms": 0.295,
+     "p50_ms": 0.287,
+     "p99_ms": 0.583,
+     "wall_s": 2.989,
+     "server_cpu_s": 2.47,
+     "ops_per_server_cpu_s": 121457
+    },
+    {
+     "rps": 106647.71,
+     "avg_ms": 0.275,
+     "p50_ms": 0.279,
+     "p99_ms": 0.519,
+     "wall_s": 2.822,
+     "server_cpu_s": 2.34,
+     "ops_per_server_cpu_s": 128205
+    },
+    {
+     "rps": 90388.67,
+     "avg_ms": 0.338,
+     "p50_ms": 0.295,
+     "p99_ms": 0.879,
+     "wall_s": 3.328,
+     "server_cpu_s": 2.59,
+     "ops_per_server_cpu_s": 115830
+    },
+    {
+     "rps": 100468.85,
+     "avg_ms": 0.297,
+     "p50_ms": 0.287,
+     "p99_ms": 0.703,
+     "wall_s": 2.997,
+     "server_cpu_s": 2.41,
+     "ops_per_server_cpu_s": 124481
+    },
+    {
+     "rps": 100671.14,
+     "avg_ms": 0.295,
+     "p50_ms": 0.287,
+     "p99_ms": 0.799,
+     "wall_s": 2.99,
+     "server_cpu_s": 2.4,
+     "ops_per_server_cpu_s": 125000
+    }
+   ],
+   "GET, 50 clients": [
+    {
+     "rps": 99304.87,
+     "avg_ms": 0.299,
+     "p50_ms": 0.279,
+     "p99_ms": 0.807,
+     "wall_s": 3.031,
+     "server_cpu_s": 2.37,
+     "ops_per_server_cpu_s": 126582
+    },
+    {
+     "rps": 112570.36,
+     "avg_ms": 0.258,
+     "p50_ms": 0.271,
+     "p99_ms": 0.479,
+     "wall_s": 2.675,
+     "server_cpu_s": 2.09,
+     "ops_per_server_cpu_s": 143541
+    },
+    {
+     "rps": 90689.23,
+     "avg_ms": 0.332,
+     "p50_ms": 0.295,
+     "p99_ms": 0.999,
+     "wall_s": 3.319,
+     "server_cpu_s": 2.51,
+     "ops_per_server_cpu_s": 119522
+    },
+    {
+     "rps": 110987.79,
+     "avg_ms": 0.257,
+     "p50_ms": 0.271,
+     "p99_ms": 0.479,
+     "wall_s": 2.713,
+     "server_cpu_s": 2.14,
+     "ops_per_server_cpu_s": 140187
+    },
+    {
+     "rps": 105782.8,
+     "avg_ms": 0.269,
+     "p50_ms": 0.279,
+     "p99_ms": 0.519,
+     "wall_s": 2.844,
+     "server_cpu_s": 2.28,
+     "ops_per_server_cpu_s": 131579
+    }
+   ],
+   "SET, 50 clients, pipeline 16": [
+    {
+     "rps": 937646.56,
+     "avg_ms": 0.76,
+     "p50_ms": 0.743,
+     "p99_ms": 1.279,
+     "wall_s": 2.141,
+     "server_cpu_s": 2.09,
+     "ops_per_server_cpu_s": 956938
+    },
+    {
+     "rps": 968992.31,
+     "avg_ms": 0.734,
+     "p50_ms": 0.727,
+     "p99_ms": 1.151,
+     "wall_s": 2.072,
+     "server_cpu_s": 2.05,
+     "ops_per_server_cpu_s": 975610
+    },
+    {
+     "rps": 842815.06,
+     "avg_ms": 0.835,
+     "p50_ms": 0.743,
+     "p99_ms": 2.191,
+     "wall_s": 2.383,
+     "server_cpu_s": 2.18,
+     "ops_per_server_cpu_s": 917431
+    },
+    {
+     "rps": 1013171.25,
+     "avg_ms": 0.707,
+     "p50_ms": 0.703,
+     "p99_ms": 1.119,
+     "wall_s": 1.984,
+     "server_cpu_s": 1.96,
+     "ops_per_server_cpu_s": 1020408
+    },
+    {
+     "rps": 912408.81,
+     "avg_ms": 0.787,
+     "p50_ms": 0.783,
+     "p99_ms": 1.207,
+     "wall_s": 2.202,
+     "server_cpu_s": 2.17,
+     "ops_per_server_cpu_s": 921659
+    }
+   ],
+   "GET, 50 clients, pipeline 16": [
+    {
+     "rps": 958772.81,
+     "avg_ms": 0.725,
+     "p50_ms": 0.695,
+     "p99_ms": 1.623,
+     "wall_s": 2.095,
+     "server_cpu_s": 1.99,
+     "ops_per_server_cpu_s": 1005025
+    },
+    {
+     "rps": 1093493.75,
+     "avg_ms": 0.629,
+     "p50_ms": 0.599,
+     "p99_ms": 1.399,
+     "wall_s": 1.838,
+     "server_cpu_s": 1.76,
+     "ops_per_server_cpu_s": 1136364
+    },
+    {
+     "rps": 1003009.06,
+     "avg_ms": 0.681,
+     "p50_ms": 0.631,
+     "p99_ms": 1.599,
+     "wall_s": 2.003,
+     "server_cpu_s": 1.87,
+     "ops_per_server_cpu_s": 1069519
+    },
+    {
+     "rps": 1188354.12,
+     "avg_ms": 0.583,
+     "p50_ms": 0.575,
+     "p99_ms": 0.975,
+     "wall_s": 1.693,
+     "server_cpu_s": 1.66,
+     "ops_per_server_cpu_s": 1204819
+    },
+    {
+     "rps": 1213592.25,
+     "avg_ms": 0.569,
+     "p50_ms": 0.559,
+     "p99_ms": 0.935,
+     "wall_s": 1.657,
+     "server_cpu_s": 1.63,
+     "ops_per_server_cpu_s": 1226994
+    }
+   ]
+  }
+ }
+}

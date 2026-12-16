@@ -1,0 +1,15 @@
+server: JKCache V2, --max-clients 10000 (forces accept() errors)
+nofile: 256
+clients: 300
+set_reply: +OK
+server_died_at_client: None
+server_alive: True
+exit_code: None
+clients_rejected_with_error: 0
+connects_refused: 0
+get_important_after: $14
+do not lose me
+
+server_log_head: ['JKCache V2 listening on 127.0.0.1:6381 (16 shards, max 10000 clients)', 'accept() failed, server keeps running: Too many open files (os error 24)', 'accept() failed, server keeps running: Too many open files (os error 24)', 'accept() failed, server keeps running: Too many open files (os error 24)', 'accept() failed, server keeps running: Too many open files (os error 24)', 'accept() failed, server keeps running: Too many open files (os error 24)']
+server_log_tail: ['accept() failed, server keeps running: Too many open files (os error 24)', 'accept() failed, server keeps running: Too many open files (os error 24)', 'accept() failed, server keeps running: Too many open files (os error 24)', 'accept() failed, server keeps running: Too many open files (os error 24)']
+server_log_lines: 56

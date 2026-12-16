@@ -1,0 +1,42 @@
+   Compiling cfg-if v1.0.5
+   Compiling smallvec v1.16.6
+   Compiling scopeguard v1.2.0
+   Compiling pin-project-lite v0.2.19
+   Compiling bytes v1.12.2
+   Compiling libc v0.2.191
+   Compiling lock_api v0.4.14
+   Compiling parking_lot_core v0.9.12
+   Compiling errno v0.3.15
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling signal-hook-registry v1.4.9
+   Compiling parking_lot v0.12.5
+   Compiling tokio v1.54.1
+   Compiling jkcache v0.1.0 (project/jkcache)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.97s
+     Running `target/debug/jkcache`
+Client connected: 127.0.0.1:53456
+Client connected: 127.0.0.1:53457
+Client connected: 127.0.0.1:53458
+Client connected: 127.0.0.1:53459
+Client connected: 127.0.0.1:53460
+Client connected: 127.0.0.1:53461
+Client connected: 127.0.0.1:53462
+Client connected: 127.0.0.1:53463
+Client connected: 127.0.0.1:53464
+Client connected: 127.0.0.1:53466
+Client connected: 127.0.0.1:53468
+Client connected: 127.0.0.1:53467
+Client connected: 127.0.0.1:53469
+Client connected: 127.0.0.1:53465
+Client connected: 127.0.0.1:53470
+Client connected: 127.0.0.1:53471
+Client connected: 127.0.0.1:53472
+Client connected: 127.0.0.1:53473
+Client connected: 127.0.0.1:53474
+Client connected: 127.0.0.1:53475
+Client connected: 127.0.0.1:53476
+Client connected: 127.0.0.1:53477
+Client connected: 127.0.0.1:53478
+Client connected: 127.0.0.1:53479
+Client connected: 127.0.0.1:53480

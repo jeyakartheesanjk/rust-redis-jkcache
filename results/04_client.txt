@@ -1,0 +1,12 @@
+$ python3 client.py
+('PING',) => PONG
+('SET', 'name', 'JK') => OK
+('GET', 'name') => b'JK'
+('INCR', 'views') => 1
+('INCR', 'views') => 2
+('GET', 'views') => b'2'
+('EXISTS', 'name') => 1
+('DBSIZE',) => 2
+('DEL', 'name') => 1
+('GET', 'name') => None
+exit 0

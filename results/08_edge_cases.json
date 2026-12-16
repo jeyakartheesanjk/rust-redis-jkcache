@@ -1,0 +1,818 @@
+[
+ {
+  "server": "JKCache (script, release)",
+  "cases": [
+   {
+    "group": "script",
+    "label": "SET message 'hello world'",
+    "replies": [
+     "+OK\r\n",
+     "$11\r\nhello world\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "script",
+    "label": "value with a newline",
+    "replies": [
+     "+OK\r\n",
+     "$18\r\nline one\r\nline two\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "binary",
+    "label": "all 256 byte values",
+    "replies": [
+     "+OK\r\n",
+     "$256\r\n\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./012345...<264 bytes>...\\xee\\xef\\xf0\\xf1\\xf2\\xf3\\xf4\\xf5\\xf6\\xf7\\xf8\\xf9\\xfa\\xfb\\xfc\\xfd\\xfe\\xff\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "binary",
+    "label": "UTF-8 value (5 chars, 15 bytes)",
+    "replies": [
+     "+OK\r\n",
+     "$15\r\nநன்றி\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "binary",
+    "label": "empty value",
+    "replies": [
+     "+OK\r\n",
+     "$0\r\n\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "binary",
+    "label": "non-UTF-8 key",
+    "replies": [
+     "-ERR key must be valid UTF-8\r\n",
+     ":0\r\n",
+     ":0\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "PING with a message",
+    "replies": [
+     "$2\r\nhi\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "lower-case command",
+    "replies": [
+     "+OK\r\n",
+     "$1\r\n1\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "unknown command",
+    "replies": [
+     "-ERR unknown command\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "SET with no value",
+    "replies": [
+     "-ERR usage: SET key value\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "DEL / EXISTS counting",
+    "replies": [
+     "+OK\r\n",
+     ":2\r\n",
+     ":1\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR on text",
+    "replies": [
+     "+OK\r\n",
+     "-ERR value is not an integer\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR at i64 max",
+    "replies": [
+     "+OK\r\n",
+     "-ERR integer overflow\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR on '+5'",
+    "replies": [
+     "+OK\r\n",
+     ":6\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR on '007'",
+    "replies": [
+     "+OK\r\n",
+     ":8\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR on ' 5' (leading space)",
+    "replies": [
+     "+OK\r\n",
+     "-ERR value is not an integer\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "pipelined: 3 commands in one write",
+    "replies": [
+     "+PONG\r\n",
+     "+OK\r\n",
+     "$1\r\nv\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "inline command 'PING' (no RESP)",
+    "replies": [
+     "-ERR invalid request\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "empty array *0, then PING",
+    "replies": [
+     "-ERR invalid request\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "negative bulk length",
+    "replies": [
+     "-ERR invalid request\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "array of 129 items",
+    "replies": [
+     "-ERR invalid request\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "bulk of 1 MiB + 1 byte",
+    "replies": [
+     "<BrokenPipeError>"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "missing CRLF after bulk",
+    "replies": [
+     "-ERR invalid request\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "header longer than 64 bytes",
+    "replies": [
+     "-ERR invalid request\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   }
+  ],
+  "incr_race": {
+   "clients": 20,
+   "each": 500,
+   "expected": 10000,
+   "final": 10000,
+   "errors": 0,
+   "seconds": 0.418
+  },
+  "binary_roundtrip_ok": true,
+  "alive_at_end": true
+ },
+ {
+  "server": "Redis 8.2.2",
+  "cases": [
+   {
+    "group": "script",
+    "label": "SET message 'hello world'",
+    "replies": [
+     "+OK\r\n",
+     "$11\r\nhello world\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "script",
+    "label": "value with a newline",
+    "replies": [
+     "+OK\r\n",
+     "$18\r\nline one\r\nline two\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "binary",
+    "label": "all 256 byte values",
+    "replies": [
+     "+OK\r\n",
+     "$256\r\n\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./012345...<264 bytes>...\\xee\\xef\\xf0\\xf1\\xf2\\xf3\\xf4\\xf5\\xf6\\xf7\\xf8\\xf9\\xfa\\xfb\\xfc\\xfd\\xfe\\xff\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "binary",
+    "label": "UTF-8 value (5 chars, 15 bytes)",
+    "replies": [
+     "+OK\r\n",
+     "$15\r\nநன்றி\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "binary",
+    "label": "empty value",
+    "replies": [
+     "+OK\r\n",
+     "$0\r\n\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "binary",
+    "label": "non-UTF-8 key",
+    "replies": [
+     "+OK\r\n",
+     ":1\r\n",
+     ":1\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "PING with a message",
+    "replies": [
+     "$2\r\nhi\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "lower-case command",
+    "replies": [
+     "+OK\r\n",
+     "$1\r\n1\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "unknown command",
+    "replies": [
+     "-ERR unknown command 'NOSUCHCMD', with args beginning with: \r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "SET with no value",
+    "replies": [
+     "-ERR wrong number of arguments for 'set' command\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "DEL / EXISTS counting",
+    "replies": [
+     "+OK\r\n",
+     ":2\r\n",
+     ":1\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR on text",
+    "replies": [
+     "+OK\r\n",
+     "-ERR value is not an integer or out of range\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR at i64 max",
+    "replies": [
+     "+OK\r\n",
+     "-ERR increment or decrement would overflow\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR on '+5'",
+    "replies": [
+     "+OK\r\n",
+     "-ERR value is not an integer or out of range\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR on '007'",
+    "replies": [
+     "+OK\r\n",
+     "-ERR value is not an integer or out of range\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR on ' 5' (leading space)",
+    "replies": [
+     "+OK\r\n",
+     "-ERR value is not an integer or out of range\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "pipelined: 3 commands in one write",
+    "replies": [
+     "+PONG\r\n",
+     "+OK\r\n",
+     "$1\r\nv\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "inline command 'PING' (no RESP)",
+    "replies": [
+     "+PONG\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "empty array *0, then PING",
+    "replies": [
+     "+PONG\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "negative bulk length",
+    "replies": [
+     "-ERR Protocol error: invalid bulk length\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "array of 129 items",
+    "replies": [
+     ":128\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "bulk of 1 MiB + 1 byte",
+    "replies": [
+     "+OK\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "missing CRLF after bulk",
+    "replies": [
+     "+PONG\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "header longer than 64 bytes",
+    "replies": [
+     "-ERR Protocol error: invalid multibulk length\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   }
+  ],
+  "incr_race": {
+   "clients": 20,
+   "each": 500,
+   "expected": 10000,
+   "final": 10000,
+   "errors": 0,
+   "seconds": 0.373
+  },
+  "binary_roundtrip_ok": true,
+  "alive_at_end": true
+ },
+ {
+  "server": "JKCache V2 (mine)",
+  "cases": [
+   {
+    "group": "script",
+    "label": "SET message 'hello world'",
+    "replies": [
+     "+OK\r\n",
+     "$11\r\nhello world\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "script",
+    "label": "value with a newline",
+    "replies": [
+     "+OK\r\n",
+     "$18\r\nline one\r\nline two\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "binary",
+    "label": "all 256 byte values",
+    "replies": [
+     "+OK\r\n",
+     "$256\r\n\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./012345...<264 bytes>...\\xee\\xef\\xf0\\xf1\\xf2\\xf3\\xf4\\xf5\\xf6\\xf7\\xf8\\xf9\\xfa\\xfb\\xfc\\xfd\\xfe\\xff\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "binary",
+    "label": "UTF-8 value (5 chars, 15 bytes)",
+    "replies": [
+     "+OK\r\n",
+     "$15\r\nநன்றி\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "binary",
+    "label": "empty value",
+    "replies": [
+     "+OK\r\n",
+     "$0\r\n\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "binary",
+    "label": "non-UTF-8 key",
+    "replies": [
+     "+OK\r\n",
+     ":1\r\n",
+     ":1\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "PING with a message",
+    "replies": [
+     "$2\r\nhi\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "lower-case command",
+    "replies": [
+     "+OK\r\n",
+     "$1\r\n1\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "unknown command",
+    "replies": [
+     "-ERR unknown command\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "SET with no value",
+    "replies": [
+     "-ERR usage: SET key value\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "commands",
+    "label": "DEL / EXISTS counting",
+    "replies": [
+     "+OK\r\n",
+     ":2\r\n",
+     ":1\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR on text",
+    "replies": [
+     "+OK\r\n",
+     "-ERR value is not an integer\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR at i64 max",
+    "replies": [
+     "+OK\r\n",
+     "-ERR integer overflow\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR on '+5'",
+    "replies": [
+     "+OK\r\n",
+     "-ERR value is not an integer\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR on '007'",
+    "replies": [
+     "+OK\r\n",
+     "-ERR value is not an integer\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "incr",
+    "label": "INCR on ' 5' (leading space)",
+    "replies": [
+     "+OK\r\n",
+     "-ERR value is not an integer\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "pipelined: 3 commands in one write",
+    "replies": [
+     "+PONG\r\n",
+     "+OK\r\n",
+     "$1\r\nv\r\n"
+    ],
+    "full_ok": null,
+    "closed": false,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "inline command 'PING' (no RESP)",
+    "replies": [
+     "-ERR invalid request\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "empty array *0, then PING",
+    "replies": [
+     "-ERR invalid request\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "negative bulk length",
+    "replies": [
+     "-ERR invalid request\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "array of 129 items",
+    "replies": [
+     "-ERR invalid request\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "bulk of 1 MiB + 1 byte",
+    "replies": [
+     "<BrokenPipeError>"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "missing CRLF after bulk",
+    "replies": [
+     "-ERR invalid request\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   },
+   {
+    "group": "protocol",
+    "label": "header longer than 64 bytes",
+    "replies": [
+     "-ERR invalid request\r\n"
+    ],
+    "full_ok": null,
+    "closed": true,
+    "server_alive": true
+   }
+  ],
+  "incr_race": {
+   "clients": 20,
+   "each": 500,
+   "expected": 10000,
+   "final": 10000,
+   "errors": 0,
+   "seconds": 0.412
+  },
+  "binary_roundtrip_ok": true,
+  "alive_at_end": true
+ }
+]

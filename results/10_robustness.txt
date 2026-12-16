@@ -1,0 +1,21 @@
+[header flood] JKCache (script, release): sent 1024 MiB (None), RSS 2.3 -> peak 806.1 MiB, after close 759.4, reply '<TimeoutError>', still serves PING: True
+[fd limit 256] JKCache (script, release): died at client 247, alive False, exit 1, rejected 0, GET important -> '<cannot connect: ConnectionRefusedError>'
+   log:
+      Client connected: 127.0.0.1:55042
+      Client connected: 127.0.0.1:55043
+      Client connected: 127.0.0.1:55044
+      Error: Os { code: 24, kind: Uncategorized, message: "Too many open files" }
+[header flood] Redis 8.2.2: sent 0 MiB (BrokenPipeError), RSS 6.8 -> peak 6.8 MiB, after close 6.9, reply '-ERR Protocol error: too big mbulk count string', still serves PING: True
+[fd limit 256] Redis 8.2.2: died at client None, alive True, exit None, rejected 77, GET important -> '$14\r\ndo not lose me\r\n'
+   log:
+      95820:M 06 Dec 2026 09:46:39.223 * Ready to accept connections tcp
+      95820:signal-handler (1796530612) Received SIGTERM scheduling shutdown...
+      95820:M 06 Dec 2026 09:46:52.165 * User requested shutdown...
+      95820:M 06 Dec 2026 09:46:52.165 # Redis is now ready to exit, bye bye...
+[header flood] JKCache V2 (mine): sent 0 MiB (BrokenPipeError), RSS 2.3 -> peak 2.3 MiB, after close 2.3, reply '-ERR invalid request', still serves PING: True
+[fd limit 256] JKCache V2 (mine): died at client None, alive True, exit None, rejected 77, GET important -> '$14\r\ndo not lose me\r\n'
+   log:
+      Rejected a client: max 224 clients reached
+      Rejected a client: max 224 clients reached
+      Rejected a client: max 224 clients reached
+      Rejected a client: max 224 clients reached

@@ -1,0 +1,36 @@
+{
+ "memory": [
+  {
+   "server": "JKCache (script, release)",
+   "keys": 1000000,
+   "fill_seconds": 3.19,
+   "rss_start_mb": 2.2,
+   "rss_after_mb": 173.0,
+   "payload_mb": 21.8,
+   "bytes_per_key": 179.1
+  },
+  {
+   "server": "JKCache V2 (mine)",
+   "keys": 1000000,
+   "fill_seconds": 1.76,
+   "rss_start_mb": 2.3,
+   "rss_after_mb": 211.7,
+   "payload_mb": 21.8,
+   "bytes_per_key": 219.6
+  },
+  {
+   "server": "Redis 8.2.2",
+   "keys": 1000000,
+   "fill_seconds": 2.09,
+   "rss_start_mb": 6.8,
+   "rss_after_mb": 67.7,
+   "payload_mb": 21.8,
+   "bytes_per_key": 63.9
+  }
+ ],
+ "restart": {
+  "server": "JKCache (script, release)",
+  "dbsize_before_restart": ":3",
+  "dbsize_after_restart": ":0"
+ }
+}
